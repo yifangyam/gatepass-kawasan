@@ -248,6 +248,10 @@
     <p class="form-subtitle">Data Kendaraan Karyawan 员工车辆信息</p>
 
     <form id="sticker-form">
+      <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+        <label for="website-check">Website</label>
+        <input type="text" id="website-check" name="website" tabindex="-1" autocomplete="off" />
+      </div>
       <div class="field">
         <label for="nama"><span class="req">*</span>1. Nama Lengkap 姓名</label>
         <div class="hint">Silahkan Di isi</div>
@@ -377,7 +381,6 @@
   <script>
     const ENABLE_LARK_SYNC = true;
     const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbzOMJnMFp2vqX57TAzmgA-Bm6UPl2Q4K1CdIEufb4f7LAyM4kyv7kBI_0cguuuQquSDXw/exec";
-    const AUTH_TOKEN = "Yifang-0928$$";
 
     const form = document.getElementById("sticker-form");
     const hpInput = document.getElementById("hp");
@@ -410,7 +413,7 @@
         const res = await fetch(ENDPOINT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(Object.assign({}, payload, { auth_token: AUTH_TOKEN }))
+          body: JSON.stringify(payload)
         });
         if (!res.ok) {
           return { ok: false, skipped: false, noReg: fallbackNoReg, synced: false };
@@ -477,6 +480,7 @@
         reader.onload = async function (event) {
           const result = await submitAndGetNoReg({
             no_registrasi_lokal: localNoReg,
+            website: document.getElementById("website-check").value,
             nama: nama,
             nomor_handphone: hp,
             jenis_kendaraan: jenis,

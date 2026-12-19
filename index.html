@@ -33,6 +33,47 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     .form-title { margin: 0 0 6px; font-size: 20px; font-weight: bold; color: #f8fafc; }
+
+    /* Header form dengan dua logo perusahaan */
+    .form-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .form-heading-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .form-heading .form-subtitle {
+      margin-bottom: 0;
+    }
+    .brand-logos {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .brand-logos img {
+      display: block;
+      width: 94px;
+      height: 94px;
+      object-fit: contain;
+    }
+    @media (max-width: 560px) {
+      .container { padding: 20px 16px; }
+      .form-heading { gap: 8px; }
+      .form-title { font-size: 17px; }
+      .form-subtitle { font-size: 11px; }
+      .brand-logos { gap: 4px; }
+      .brand-logos img { width: 62px; height: 62px; }
+    }
+    @media (max-width: 380px) {
+      .brand-logos img { width: 48px; height: 48px; }
+      .form-title { font-size: 15px; }
+    }
     .form-subtitle { margin: 0 0 22px; font-size: 13px; color: #94a3b8; }
     .field { margin-bottom: 18px; }
     label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 14px; color: #f1f5f9; }
@@ -287,8 +328,16 @@
 <body>
 
   <div class="container" id="form-wrapper">
-    <h1 class="form-title">FORM PERMOHONAN STIKER &amp; GATE PASS <br> 贴纸与通行证申请表</h1>
-    <p class="form-subtitle">Data Kendaraan Karyawan 员工车辆信息</p>
+    <div class="form-heading">
+      <div class="form-heading-copy">
+        <h1 class="form-title">FORM PERMOHONAN STIKER &amp; GATE PASS <br> 贴纸与通行证申请表</h1>
+        <p class="form-subtitle">Data Kendaraan Karyawan 员工车辆信息</p>
+      </div>
+      <div class="brand-logos" aria-label="Logo perusahaan">
+        <img src="./STIKER1.png" alt="Logo Vehicle Access Pass Yifang Group" />
+        <img src="./STIKER2.png" alt="Logo Vehicle Industrial Access Pass Yifang Group" />
+      </div>
+    </div>
 
     <form id="sticker-form">
       <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">

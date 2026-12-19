@@ -240,6 +240,32 @@
       page-break-inside: avoid;
     }
 
+
+    /* Footer APASKA */
+    .site-footer {
+      max-width: 720px;
+      margin: 24px auto 0;
+      padding: 18px 12px 8px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    .site-footer .copyright {
+      margin: 0;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* Footer yang ikut tercetak pada PDF A4 */
+    .pdf-footer {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 1px solid #999;
+      text-align: center;
+      font-size: 8px;
+      color: #555;
+    }
+
     @page { size: A4 portrait; margin: 0; }
     @media print {
       html, body { width: 210mm; margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; }
@@ -392,6 +418,10 @@
         <div class="sig-card"><div class="sig-role">Manajer Operasional YAM</div><div class="sig-line">( Willy Yeo )</div></div>
         <div class="sig-card"><div class="sig-role">Asisten Manajer Bag. Operasional YAM</div><div class="sig-line">( Agrivin Jonathan Putra )</div></div>
       </div>
+      <div class="pdf-footer">
+        Copyright © <script>document.write(new Date().getFullYear())</script>
+        - PT. Yifang Asset Management
+      </div>
     </div>
   </div>
 
@@ -537,6 +567,16 @@
       }
     });
   </script>
+
+
+  <footer class="site-footer no-print">
+    <div class="footer-bottom">
+      <p class="copyright">
+        Copyright © <script>document.write(new Date().getFullYear())</script>
+        - PT. Yifang Asset Management
+      </p>
+    </div>
+  </footer>
 
   <script>
     // PWA: service worker hanya mengatur cache aset/halaman, bukan mengubah pengiriman form.
